@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import Image from "next/image"
 import { ScrambleTextOnHover } from "@/components/scramble-text"
 import { SplitFlapText, SplitFlapMuteToggle, SplitFlapAudioProvider } from "@/components/split-flap-text"
 import { AnimatedNoise } from "@/components/animated-noise"
@@ -46,6 +47,20 @@ export function HeroSection() {
 
       {/* Main content */}
       <div ref={contentRef} className="flex-1 w-full">
+        {/* Logo + Brand */}
+        <div className="flex items-center gap-5 mb-6">
+          <Image
+            src="/veilocitylight-logo.png"
+            alt="Veilocity"
+            width={64}
+            height={64}
+            className="opacity-90"
+          />
+          <span className="font-mono text-2xl md:text-3xl uppercase tracking-[0.15em] text-accent font-medium">
+            Veilocity
+          </span>
+        </div>
+
         <SplitFlapAudioProvider>
           <div className="relative">
             <SplitFlapText text="VEILOCITY" speed={80} />
